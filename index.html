@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Projet Javascript - ISTA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= PAGE LOGIN ================= -->
+    <div id="loginPage" class="auth-container">
+        <div class="login-box">
+            <input type="text" id="loginUsername" placeholder="username">
+            <input type="password" id="loginPassword" placeholder="password">
+            <div class="remember-me">
+                <input type="checkbox" id="rememberMe"> <label for="rememberMe">Se Rappeler de moi</label>
+            </div>
+            <button id="btnLogin" onclick="handleLogin()">LOGIN</button>
+            <ul id="loginErrors" class="error-list"></ul>
+            <p><a href="#" onclick="switchPage('registerPage')">Create an account</a></p>
+        </div>
+    </div>
+
+    <!-- ================= PAGE REGISTER ================= -->
+    <div id="registerPage" class="auth-container hidden">
+        <div class="login-box">
+            <h3>Créer un Compte</h3>
+            <input type="text" id="regNom" placeholder="Nom">
+            <input type="text" id="regPrenom" placeholder="Prénom">
+            <input type="number" id="regAge" placeholder="Âge">
+            <input type="text" id="regPseudo" placeholder="Pseudo (Username)">
+            <input type="password" id="regPassword" placeholder="Mot de Passe">
+            <input type="password" id="regConfirmPassword" placeholder="Confirmer Mot de Passe">
+            <input type="text" id="regEmail" placeholder="Email">
+            <input type="text" id="regAvatar" placeholder="URL Avatar">
+            <input type="text" id="regPhoto" placeholder="URL Photo">
+            <input type="text" id="regPays" placeholder="Pays">
+            <input type="text" id="regDevise" placeholder="Devise">
+            
+            <select id="regCouleur">
+                <option value="#1a1a2e">Thème Sombre Classique</option>
+                <option value="#72b25c">Thème Vert ISTA</option>
+                <option value="#800000">Thème Maroon</option>
+                <option value="#4b0082">Thème Purple</option>
+            </select>
+            
+            <div style="margin: 15px 0; text-align: left; font-size: 14px;">
+                <input type="checkbox" id="regAdmin"> <label for="regAdmin">Compte Admin</label>
+            </div>
+            
+            <button onclick="handleRegister()">S'inscrire</button>
+            <ul id="registerErrors" class="error-list"></ul>
+            <p><a href="#" onclick="switchPage('loginPage')">Retour au Login</a></p>
+        </div>
+    </div>
+            <button onclick="handleRegister()">S'inscrire</button>
+            <ul id="registerErrors" class="error-list"></ul>
+            <p><a href="#" onclick="switchPage('loginPage')">Retour au Login</a></p>
+        </div>
+    </div>
+
+    <!-- ================= LAYOUT PRINCIPAL ================= -->
+    <div id="mainLayout" class="layout hidden">
+        <!-- Header -->
+        <header id="mainHeader">
+            <div class="logo">OFPPT / ISTA</div>
+            <div class="user-info">
+                <span id="headerUser">Nom Prénom</span>
+                <button onclick="handleLogout()" class="btn-logout">Se Déconnecter</button>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar (Index - Vertical Navigation) -->
+            <aside id="sidebarMenu">
+                <h3>Menu (Index)</h3>
+                <ul id="verticalNav"></ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="main-container">
+                <!-- Navigation Bar (Horizontal) -->
+                <nav id="horizontalNavWrapper">
+                    <ul id="horizontalNav"></ul>
+                </nav>
+
+                <!-- Content Section -->
+                <main id="contentSection">
+                    <!-- Les pages 3endhom l'affichage dynamique via JS -->
+                </main>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Adresse: ISTA Hay Salam, Salé, Maroc</p>
+            <div class="social-links">
+                <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">LinkedIn</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
